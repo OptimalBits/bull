@@ -171,6 +171,17 @@ describe('Queue', () => {
       });
     });
 
+    it('uses database zero for a redis URL with a trailing slash', async () => {
+      const queue = new Queue('connstring', 'redis://127.0.0.1:6379/');
+
+      try {
+        expect(queue.client.options.db).to.be.eql(0);
+        expect(queue.eclient.options.db).to.be.eql(0);
+      } finally {
+        await queue.close();
+      }
+    });
+
     it('should create a queue with connection string and password', () => {
       const queue = new Queue('connstring', 'redis://:123@127.2.3.4:6379');
 
