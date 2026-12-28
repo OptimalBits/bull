@@ -874,9 +874,9 @@ declare namespace Bull {
     }>
 
     /**
-     * Returns a promise that resolves to the next job in queue.
+     * Fetches and locks the next waiting job for manual processing.
      */
-    getNextJob(): Promise<Job<T> | undefined>;
+    getNextJob(): Promise<Job<T> | null | undefined>;
 
     /**
      * Returns a object with the logs according to the start and end arguments. The returned count

@@ -15,6 +15,7 @@
   - [Queue#clean](#queueclean)
   - [Queue#obliterate](#queueobliterate)
   - [Queue#close](#queueclose)
+  - [Queue#getNextJob](#queuegetnextjob)
   - [Queue#getJob](#queuegetjob)
   - [Queue#getJobs](#queuegetjobs)
   - [Queue#getJobLogs](#queuegetjoblogs)
@@ -553,6 +554,23 @@ queue.process(function (job) {
   return handle(job).then(...);
 });
 ```
+
+---
+
+### Queue#getNextJob
+
+```ts
+getNextJob(): Promise<Job<T> | null | undefined>
+```
+
+Fetches the next waiting job and moves it to the active state with a lock.
+If the queue is already drained, this call can wait up to `settings.drainDelay`
+seconds for a job. If no job is returned, the result is `null` or `undefined`.
+
+Use this method when [fetching jobs manually](PATTERNS.md#manually-fetching-jobs).
+After processing a job, call [`moveToCompleted`](#jobmovetocompleted) or
+[`moveToFailed`](#jobmovetofailed). For processing that takes longer than the
+lock duration, use [`extendLock`](#jobextendlock).
 
 ---
 
