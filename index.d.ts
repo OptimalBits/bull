@@ -278,9 +278,9 @@ declare namespace Bull {
     retry(): Promise<void>;
 
     /**
-     * Ensure this job is never ran again even if attemptsMade is less than job.attempts.
+     * Prevent automatic retries if the current attempt fails.
      */
-    discard(): Promise<void>;
+    discard(): void;
 
     /**
      * Returns a promise that resolves to the returned data when the job has been finished.
@@ -850,11 +850,11 @@ declare namespace Bull {
     removeRepeatableByKey(key: string): Promise<void>;
 
     /**
-     * Returns a promise that will return an array of job instances of the given job statuses.
-     * Optional parameters for range and ordering are provided.
+     * Returns jobs in the specified state or states.
+     * The range applies separately to each state.
      */
     getJobs(
-      types: JobStatus[],
+      states: JobStatus | JobStatus[],
       start?: number,
       end?: number,
       asc?: boolean

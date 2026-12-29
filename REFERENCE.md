@@ -572,12 +572,12 @@ Note: This method does not return Repeatable Job configurations, to do so see [`
 ### Queue#getJobs
 
 ```ts
-getJobs(types: JobStatus[], start?: number, end?: number, asc?: boolean): Promise<Job[]>
+getJobs(states: JobStatus | JobStatus[], start?: number, end?: number, asc?: boolean): Promise<Job[]>
 ```
 
-Returns a promise that will return an array of job instances of the given job statuses. Optional parameters for range and ordering are provided.
+Returns a promise that resolves to an array of jobs in the requested states. Pass a single state, such as `getJobs('completed')`, or an array of states. Valid job states are `waiting`, `active`, `completed`, `failed`, `delayed` and `paused`.
 
-Note: The `start` and `end` options are applied **per job statuses**. For example, if there are 10 jobs in state `completed` and 10 jobs in state `active`, `getJobs(['completed', 'active'], 0, 4)` will yield an array with 10 entries, representing the first 5 completed jobs (0 - 4) and the first 5 active jobs (0 - 4).
+Note: The `start` and `end` options are applied **per state**. For example, if there are 10 jobs in state `completed` and 10 jobs in state `active`, `getJobs(['completed', 'active'], 0, 4)` will yield an array with 10 entries, representing the first 5 completed jobs (0 - 4) and the first 5 active jobs (0 - 4).
 
 This method does not return Repeatable Job configurations, to do so see [`getRepeatableJobs()`](#queuegetrepeatablejobs)
 
@@ -966,10 +966,10 @@ Re-run a job that has failed. Returns a promise that resolves when the job is sc
 ### Job#discard
 
 ```ts
-discard(): Promise
+discard(): void
 ```
 
-Ensure this job is never ran again even if `attemptsMade` is less than `job.attempts`.
+Call `job.discard()` in the processor to prevent automatic retries if the current attempt fails, even if the job has attempts left. This method returns immediately and does not return a promise.
 
 ---
 
